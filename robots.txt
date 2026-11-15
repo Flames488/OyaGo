@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /passenger-auth.html
+Disallow: /driver-auth.html
+Disallow: /passenger-dashboard.html
+Disallow: /driver-dashboard.html
+Disallow: /auth.html
+Disallow: /OyaGo_Updated_MVP_Blueprint.pdf
+
+# Add a Sitemap: directive with your real deployed domain after deployment.
