@@ -33,4 +33,6 @@
    setTimeout(()=>location.assign(role+'-dashboard.html'),350);return;
  }
  submit.disabled=true;submit.textContent=mode==='signup'?'Creating account…':'Signing in…';try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'include',body:JSON.stringify(payload)});const result=await r.json().catch(()=>({}));if(!r.ok)throw Error(result.message||result.error||'Unable to complete your request. Please try again.');msg(result.message||(mode==='signup'?'Account created.':'You are signed in.'),true);if(result.requiresVerification!==true)sessionStorage.setItem('oyago_demo_session',JSON.stringify({role,email:payload.email,firstName:payload.firstName||'',lastName:payload.lastName||''}));if(result.redirectUrl)location.assign(result.redirectUrl);else if(result.requiresVerification!==true && result.authenticated!==false)location.assign(role+'-dashboard.html')}catch(err){msg(err.message||'A connection error occurred. Please try again.')}finally{submit.disabled=false;submit.textContent=mode==='signup'?`Create ${role} account →`:`Log in as ${role} →`}};render()})();
-</script><div class="auth-support">Need help? <a href="tel:07016479713">07016479713</a></div></body></html>
+</script><div class="auth-support">Need help? <a href="tel:07016479713">07016479713</a></div>
+<script src="analytics/analytics-config.js"></script><script src="analytics/oyago-analytics.js"></script>
+</body></html>
